@@ -4,9 +4,9 @@ An AI receptionist for appointment businesses. It answers a missed call, books a
 
 The example shop is a made-up salon in Tamil Nadu, India. You can change it to your own.
 
-[![Watch the demo: a real phone call on the left, and the booking being made on the right](docs/demo.png)](https://github.com/paven13/callora/raw/main/docs/callora-demo.mp4)
+[![Watch the demo: a real phone call on the left, and the booking being made on the right](docs/demo.png)](https://github.com/paven13/callora/blob/main/docs/callora-demo.mp4)
 
-**[Watch the 96-second demo](https://github.com/paven13/callora/raw/main/docs/callora-demo.mp4)** (with sound). It is a real test call. A short wait and the phone number are cut out, and the other customers shown are made up.
+**[Watch the 96-second demo](https://github.com/paven13/callora/blob/main/docs/callora-demo.mp4)** (with sound). It is a real test call. A short wait and the phone number are cut out, and the other customers shown are made up.
 
 ## What it does
 
