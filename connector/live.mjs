@@ -10,5 +10,5 @@ const go = async (label, key) => {
   console.log(label, res.status, `${Date.now() - t} ms`, (await res.text()).slice(0, 90));
 };
 await go('no key   ', '');
-await go('wrong key', 'x'.repeat(40));
+await go('wrong key', 'x'.repeat(20));
 for (let i = 1; i <= 4; i++) await go(`right key ${i}`, process.env.SCRIPT_KEY);

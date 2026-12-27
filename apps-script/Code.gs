@@ -1,7 +1,6 @@
 // The salon. Edit here, then in Apps Script: Deploy > Manage deployments > Edit > New version.
 const SALON = {
   name: 'Malar Salon',
-  tamilName: 'மலர் சலூன்',
   address: '12 Gandhi Road, Kanchipuram, near the bus stand',
   open: '10:00',
   close: '20:00',
@@ -120,10 +119,6 @@ function authorised(key) {
 }
 
 function handle(req) {
-  if (req.action === 'info') {
-    return { ok: true, salon: SALON, sheet: SpreadsheetApp.openById(props().getProperty('SHEET')).getUrl() };
-  }
-  if (req.action === 'day') return day(req);
   if (req.action === 'check') return check(req);
 
   const writers = { book, message, log };
@@ -154,18 +149,12 @@ function eventsOn(date) {
     end: ev.isAllDayEvent() ? 1440 : min(ev.getEndTime()),
     allDay: ev.isAllDayEvent(),
     callback: ev.getTag('type') === 'callback',
-    title: ev.getTitle(),
   }));
 }
 
 // An all-day event in the calendar means a holiday, so it fills every stylist.
 const busyOn = (date) => eventsOn(date).filter((ev) => !ev.callback)
   .flatMap((ev) => Array(ev.allDay ? SALON.stylists : 1).fill(ev));
-
-function day(req) {
-  if (!isDate(req.date)) return { ok: false, error: 'The date is not valid.' };
-  return { ok: true, date: req.date, closed: weekday(req.date) === SALON.closedWeekday, events: eventsOn(req.date) };
-}
 
 function check(req) {
   const service = SALON.services.find((s) => s.name === req.service);

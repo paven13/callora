@@ -1,4 +1,4 @@
-// Run: node connector/test.mjs   Uses the real script in .env, only reads free times.
+// Run: node connector/test.mjs   Uses the real script in .env, only reads free times. The first run locks the script to SCRIPT_KEY.
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import worker, { plainLog, realPhone } from './worker.js';
@@ -20,7 +20,8 @@ const good = JSON.stringify({ action: 'check', service: 'Haircut', date });
 assert.equal((await call(id, '', good))[0], 401);
 assert.equal((await call('../evil', 'Bearer x', good))[0], 404);
 assert.equal((await call(id, 'Bearer x', '', 'GET'))[0], 404);
-const [bad, wrong, ok] = await Promise.all([call(id, `Bearer ${process.env.SCRIPT_KEY}`, 'not json'), call(id, `Bearer ${'x'.repeat(40)}`, good), call(id, `Bearer ${process.env.SCRIPT_KEY}`, good)]);
+// The wrong key is under 32 characters, so it can never lock a new script.
+const [bad, wrong, ok] = await Promise.all([call(id, `Bearer ${process.env.SCRIPT_KEY}`, 'not json'), call(id, `Bearer ${'x'.repeat(20)}`, good), call(id, `Bearer ${process.env.SCRIPT_KEY}`, good)]);
 assert.equal(bad[1].system, true);
 assert.equal(wrong[1].error, 'Wrong key');
 assert(ok[1].ok ? ok[1].free.length : ok[1].error, JSON.stringify(ok));
