@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+failed-calls.jsonl
+.vercel
+node_modules
