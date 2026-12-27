@@ -130,7 +130,6 @@ For a holiday, add an all-day event to the "Salon Demo" calendar. The AI will no
 |---|---|
 | `apps-script/Code.gs` | Shop details, booking rules, Calendar, Sheets and email |
 | `connector/` | The small service between Sarvam and Apps Script |
-| `docs/` | The demo video and its picture |
 | `sarvam/` | Greeting and instructions for the phone agent |
 | `test.mjs` | Checks the booking rules, with no account needed |
 | `connector/test.mjs` | Checks the connector. Needs a filled-in `.env` and only reads free times |
